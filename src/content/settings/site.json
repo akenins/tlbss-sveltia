@@ -1,0 +1,47 @@
+{
+  "siteTitle": "TLBSS",
+  "logo": "https://www.torontolatviesuskola.com/images/TLBSS-logo.png",
+  "nav": [
+    { "label": "Sākums", "href": "/" },
+    { "label": "Par mums", "href": "/about" },
+    { "label": "Stundu plāns", "href": "/#saites" },
+    { "label": "Kalendārs", "href": "/#kalendars" },
+    { "label": "Jautājumi", "href": "/#jautajumi" },
+    { "label": "Kontakti", "href": "#kontakti" }
+  ],
+  "navCta": { "label": "Atbalstīt", "href": "/#atbalstit" },
+  "footer": {
+    "dark": true,
+    "anchor": "kontakti",
+    "title": "TLBSS",
+    "description": "Toronto Latviešu biedrības Sestdienas skola. Dibināta 1950. gadā.",
+    "columns": [
+      {
+        "heading": "Adrese",
+        "items": [
+          { "label": "4 Credit Union Drive" },
+          { "label": "North York, Ontario" },
+          { "label": "M4A 2N8" }
+        ]
+      },
+      {
+        "heading": "Kontakti",
+        "items": [
+          { "label": "tlbsskola@gmail.com", "href": "mailto:tlbsskola@gmail.com" },
+          { "label": "ilzemaksina@gmail.com", "href": "mailto:ilzemaksina@gmail.com" },
+          { "label": "Facebook", "href": "https://www.facebook.com/" }
+        ]
+      },
+      {
+        "heading": "Saites",
+        "items": [
+          { "label": "Par mums", "href": "/#skola" },
+          { "label": "Kalendārs", "href": "/#kalendars" },
+          { "label": "Stundu plāns", "href": "/#saites" },
+          { "label": "Atbalstīt", "href": "/#atbalstit" }
+        ]
+      }
+    ],
+    "copyright": "© {year} Toronto Latviešu Biedrības Sestdienas Skola"
+  }
+}

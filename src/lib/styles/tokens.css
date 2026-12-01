@@ -1,0 +1,86 @@
+/*
+ * Design tokens, taken from the "Toronto Latvian School Homepage Rebuild"
+ * Claude Design project. Use these variables in every block.
+ */
+:root {
+	/* Colour — neutrals */
+	--color-ink: #131a22; /* headings, body on light */
+	--color-slate: #37475a; /* secondary text, nav links */
+	--color-muted: #5b6878; /* captions, kickers */
+	--color-line: #e3e6eb; /* borders, dividers */
+	--color-line-strong: #d5dae1;
+	--color-surface: #ffffff; /* cards */
+	--color-canvas: #f5f6f8; /* page background */
+	--color-navy: #232f3e; /* dark footer, dark hover */
+	--color-navy-muted: #b7c0cc; /* muted text on navy */
+	--color-hero-fallback: #37475a; /* hero bg when no image */
+
+	/* Colour — accent */
+	--color-accent: #febd69; /* primary buttons, highlights */
+	--color-accent-hover: #f7a94a;
+	--color-accent-soft: #fff4e3; /* active nav pill, soft panels */
+	--color-accent-softer: #fbe3bf;
+	--color-event: #f29a2e; /* calendar: event dot */
+	--color-off: #9aa5b4; /* calendar: no-school dot */
+	--color-pizza: #3b82c4; /* calendar: pizza day dot */
+	--color-pizza-soft: #e4eef8; /* calendar: pizza day badge */
+
+	/* Typography */
+	--font-body: 'Barlow', system-ui, sans-serif;
+	--font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+	--text-display-xl: clamp(52px, 7.4vw, 108px); /* hero H1 */
+	--text-display-lg: clamp(40px, 5vw, 64px); /* section H2 */
+	--text-statement: clamp(26px, 3vw, 38px);
+	--text-lede: 19px;
+	--text-body-lg: 18px;
+	--text-body: 16px;
+	--text-button: 15px;
+	--text-nav: 14px;
+	--text-eyebrow: 13px;
+	--text-kicker: 11px;
+
+	--tracking-eyebrow: 0.14em;
+
+	/* Layout */
+	--page-max: 1240px;
+	--page-max-wide: 1320px; /* hero / header frame */
+	--page-gutter: 24px;
+	--section-space: 110px;
+
+	/* Radius */
+	--radius-pill: 999px;
+	--radius-xl: 28px; /* hero, large panels */
+	--radius-lg: 24px; /* cards */
+	--radius-md: 20px; /* small cards */
+	--radius-sm: 14px;
+	--radius-xs: 12px;
+
+	/* Elevation */
+	--shadow-nav: 0 8px 30px rgba(19, 26, 34, 0.12);
+	--shadow-float: 0 12px 40px rgba(19, 26, 34, 0.2);
+	--shadow-card: 0 20px 50px rgba(19, 26, 34, 0.12);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--color-canvas);
+	color: var(--color-ink);
+	font-family: var(--font-body);
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: var(--color-ink);
+	text-decoration: none;
+}
+
+button {
+	font-family: inherit;
+}

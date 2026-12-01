@@ -1,0 +1,162 @@
+{
+  "title": "Sākums",
+  "description": "Toronto Latviešu Sestdienas Skola — latviešu valoda, kultūra un draudzība katru sestdienu.",
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "Kopš 1950. gada · North York",
+      "heading": "Toronto Latviešu Sestdienas Skola",
+      "lede": "Latviešu valoda, kultūra un draudzība — katru sestdienu no septembra līdz maijam.",
+      "image": "https://www.torontolatviesuskola.com/files/skola-19.jpg",
+      "primaryCta": { "label": "Lasi vairāk", "href": "/about" },
+      "secondaryCta": { "label": "Sazināties", "href": "#kontakti" },
+      "nextEvent": {
+        "date": "2026-09-12",
+        "label": "Tiekamies 12. septembrī pl. 9:00",
+        "kicker": "TLBSS ziņas"
+      }
+    },
+    {
+      "type": "textImage",
+      "anchor": "skola",
+      "eyebrow": "Mūsu skola",
+      "heading": "Laipni lūdzam sestdienas skolā",
+      "highlight": "sestdienas",
+      "body": "Toronto Latviešu biedrības Sestdienas skolas programmā iekļauta latviešu valodas apguve — lasīšana, rakstīšana un sarunvaloda —, ģeogrāfija, ticības mācība, vēsture, tautas dejas, dziedāšana un koklēšana.\n\nSkola atrodas Toronto Latviešu centrā un darbojas kopš 1950. gada.",
+      "cta": { "label": "Par mums", "href": "/about" },
+      "image": "https://www.torontolatviesuskola.com/files/school-photo-outside.jpeg",
+      "imageAlt": "Toronto Latviešu centra ēka no ārpuses",
+      "imagePosition": "right",
+      "badge": { "value": "75+", "label": "gadi\nToronto" }
+    },
+    {
+      "type": "featureCards",
+      "anchor": "kapec",
+      "eyebrow": "Kāpēc TLBSS?",
+      "heading": "Kāpēc mācīties pie mums",
+      "numbered": true,
+      "cards": [
+        {
+          "image": "https://www.torontolatviesuskola.com/images/children%20choir.jpeg",
+          "imageAlt": "Bērnu koris uzstājas",
+          "title": "Mīļi skolotāji",
+          "text": "Pieredzējuši, sirsnīgi pedagogi, kas latviešu valodu un kultūru nodod ar prieku.",
+          "highlight": false
+        },
+        {
+          "image": "https://www.torontolatviesuskola.com/files/drawing.jpeg",
+          "imageAlt": "Bērnu zīmējumi uz galda",
+          "title": "Mazas klases",
+          "text": "Katrs bērns tiek sadzirdēts — mazās grupās mācīties ir vieglāk un jautrāk.",
+          "highlight": false
+        },
+        {
+          "image": "https://www.torontolatviesuskola.com/files/skola-19.jpg",
+          "imageAlt": "",
+          "title": "Daudzveidīga programma",
+          "text": "Individuāla pieeja — arī MML stundas skolēniem ar zemāku valodas zināšanu līmeni.",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "type": "calendar",
+      "anchor": "kalendars",
+      "eyebrow": "2026./2027. mācību gads",
+      "heading": "Skolas kalendārs",
+      "calendar": "2026-2027",
+      "labels": {
+        "schoolDay": "Skolas diena",
+        "event": "Sarīkojums",
+        "noSchool": "Mācības nenotiek",
+        "pizza": "Picas diena"
+      },
+      "emptyText": "Šajā mēnesī — parastas skolas dienas katru sestdienu.",
+      "note": "Kalendārs ir tentatīvs. Sarīkojumos vecāki palīdz ar zāles uzstādīšanu un cienastu."
+    },
+    {
+      "type": "quickLinks",
+      "anchor": "saites",
+      "eyebrow": "Vecākiem",
+      "heading": "Ātrās saites",
+      "links": [
+        { "title": "Stundu plāns", "text": "Sestdienas stundu saraksts visām klasēm.", "href": "#", "highlight": false },
+        { "title": "Informācija vecākiem", "text": "Klašu vecāku pārstāvji, sarīkojumi un pienākumi.", "href": "#", "highlight": true },
+        { "title": "Uzvedības vadlīnijas", "text": "Skolas kārtība un sadarbība ar ģimenēm.", "href": "#", "highlight": false },
+        { "title": "Jautājumi", "text": "Biežāk uzdotie jautājumi par skolu.", "href": "#jautajumi", "highlight": false }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "jautajumi",
+      "eyebrow": "Jautājumi",
+      "heading": "Biežāk uzdotie jautājumi",
+      "contact": {
+        "title": "Neatradi atbildi?",
+        "text": "Uzraksti mums — ar prieku atbildēsim uz jebkuru jautājumu par skolu.",
+        "button": { "label": "tlbsskola@gmail.com", "href": "mailto:tlbsskola@gmail.com" }
+      },
+      "items": [
+        {
+          "question": "Kad un kur notiek mācības?",
+          "answer": "Mācības notiek katru sestdienu no 8:50 līdz 13:30, no septembra līdz maijam. Skola atrodas Toronto Latviešu centrā, 4 Credit Union Drive, North York.",
+          "open": true
+        },
+        {
+          "question": "Cik veci bērni var mācīties skolā?",
+          "answer": "Skolā mācās bērni vecumā no 3 līdz 14 gadiem — no bērnudārza līdz 8. klasei.",
+          "open": false
+        },
+        {
+          "question": "Vai bērnam jau jāprot latviešu valoda?",
+          "answer": "Nē. Mums ir individuāla pieeja, un skolēniem ar zemāku valodas zināšanu līmeni ir arī MML stundas. Klases ir mazas, tāpēc katrs bērns tiek sadzirdēts.",
+          "open": false
+        },
+        {
+          "question": "Ko bērni mācās sestdienas skolā?",
+          "answer": "Latviešu valodu — lasīšanu, rakstīšanu un sarunvalodu —, kā arī vēsturi, ģeogrāfiju, ticības mācību, tautas dejas, dziedāšanu un koklēšanu.",
+          "open": false
+        },
+        {
+          "question": "Kā pieteikt bērnu skolai?",
+          "answer": "Uzraksti mums uz [tlbsskola@gmail.com](mailto:tlbsskola@gmail.com) — pastāstīsim, kā pieteikties, un atbildēsim uz visiem jautājumiem.",
+          "open": false
+        },
+        {
+          "question": "Kur atrast stundu plānu un skolas kalendāru?",
+          "answer": "Sestdienas stundu saraksts ir sadaļā [Ātrās saites](#saites), bet sarīkojumi un brīvdienas — [skolas kalendārā](#kalendars). Kalendārs ir tentatīvs.",
+          "open": false
+        },
+        {
+          "question": "Vai vecākiem jāpiedalās skolas dzīvē?",
+          "answer": "Sarīkojumos vecāki palīdz ar zāles uzstādīšanu un cienastu. Klašu vecāku pārstāvji un pienākumi aprakstīti sadaļā “Informācija vecākiem”.",
+          "open": false
+        },
+        {
+          "question": "Kā var atbalstīt skolu?",
+          "answer": "Mēs vienmēr meklējam palīgus un jaunas mācību idejas, un ziedojumi palīdz skolai turpināt darboties. Skatīt sadaļu [Atbalstīt](#atbalstit).",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "ctaPanel",
+      "anchor": "atbalstit",
+      "tone": "accent",
+      "eyebrow": "Atbalstīt",
+      "heading": "Lai skola turpinātu darboties arī rīt",
+      "columns": [
+        {
+          "title": "Darbi mūsu skolā",
+          "text": "Mēs vienmēr meklējam palīgus un jaunas mācību idejas!",
+          "button": { "label": "Kļūt par palīgu", "href": "#", "style": "outline" }
+        },
+        {
+          "title": "Ziedojiet!",
+          "text": "Vai tev ir interese atbalstīt Sestdienas skolas darbību jau šodien?",
+          "button": { "label": "Ziedot", "href": "#", "style": "dark" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# sveltia-tlbss
+
+SvelteKit 3 site with content managed by [Sveltia CMS](https://sveltiacms.app) (Git-based, no database).
+
+Requires Node 22.17+ (this machine uses Node 24 via nvm).
+
+## Develop
+
+```sh
+npm install
+npm run dev
+```
+
+- Site: http://localhost:5173
+- CMS: http://localhost:5173/admin. Use a Chromium browser, click **Work with Local Repository**, and select this project folder. Edits are written straight to `src/content` and hot-reload the site.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `static/admin/index.html` | Loads Sveltia CMS |
+| `static/admin/config.yml` | CMS collections and Page Builder block definitions |
+| `src/content/pages/*.json` | Pages (`home.json` → `/`, `about.json` → `/about`) |
+| `src/content/settings/site.json` | Site title and navigation |
+| `static/uploads/` | Media uploaded through the CMS |
+| `src/lib/server/content.ts` | Loads content (bundled at build time) |
+| `src/lib/types.ts` | Content and block types |
+| `src/lib/blocks/` | Block components, `registry.ts` and `BlockRenderer.svelte` |
+| `src/routes/[[slug]]/` | Renders any page by slug |
+
+## Adding a Page Builder block
+
+1. `static/admin/config.yml`: add an entry under `blocks` → `types` (its `name` is the block's `type`).
+2. `src/lib/types.ts`: add an interface and include it in the `Block` union.
+3. `src/lib/blocks/<Name>.svelte`: a component whose props are the block's fields.
+4. `src/lib/blocks/registry.ts`: map the type to the component. TypeScript errors until this is done.
+
+## Deploying
+
+Set `backend.repo` in `static/admin/config.yml` to your GitHub repo, then pick an adapter in `vite.config.ts` (currently `adapter-auto`). Content is bundled at build time, so each CMS commit should trigger a rebuild.

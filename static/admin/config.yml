@@ -1,0 +1,609 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS configuration.
+# Docs: https://sveltiacms.app/docs/config-basics
+#
+# Local editing: run `npm run dev`, open http://localhost:5173/admin/index.html
+# in a Chromium-based browser, choose "Work with Local Repository" and pick
+# this project's root folder. No login is needed for local editing.
+
+backend:
+  name: github
+  repo: OWNER/REPO # TODO: set to your GitHub repo before deploying
+  branch: main
+
+media_folder: static/uploads
+public_folder: /uploads
+
+collections:
+  # ---------------------------------------------------------------------------
+  # Pages: each file in src/content/pages becomes a route.
+  # `home.json` is served at `/`, every other file at `/<file-name>`.
+  # ---------------------------------------------------------------------------
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: src/content/pages
+    format: json
+    extension: json
+    create: true
+    slug: '{{slug}}'
+    identifier_field: title
+    summary: '{{title}} — /{{slug}}'
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: SEO description
+        widget: text
+        required: false
+      # -----------------------------------------------------------------------
+      # Page Builder: add a new block by adding an entry under `types`, then
+      # a matching Svelte component in src/lib/blocks and a line in
+      # src/lib/blocks/registry.ts. The `type` key stores the block name.
+      # -----------------------------------------------------------------------
+      - name: blocks
+        label: Page blocks
+        label_singular: Block
+        widget: list
+        required: false
+        typeKey: type
+        types:
+          - name: hero
+            label: Hero
+            description: Full-width photo banner with heading, buttons and next event.
+            summary: 'Hero — {{fields.heading}}'
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                widget: string
+                required: false
+                hint: Short label above the heading, e.g. “Kopš 1950. gada · North York”.
+              - name: heading
+                label: Heading (H1)
+                widget: string
+              - name: lede
+                label: Lede
+                widget: text
+                required: false
+              - name: image
+                label: Background image
+                widget: image
+                required: false
+                hint: Wide landscape photo. The left side is darkened so text stays readable.
+              - name: primaryCta
+                label: Primary button
+                widget: object
+                required: false
+                summary: '{{fields.label}} → {{fields.href}}'
+                fields: &cta_fields
+                  - name: label
+                    label: Label
+                    widget: string
+                  - name: href
+                    label: Link
+                    widget: string
+                    hint: A path like `/about`, an anchor like `#kontakti`, or a full URL.
+              - name: secondaryCta
+                label: Secondary button
+                widget: object
+                required: false
+                summary: '{{fields.label}} → {{fields.href}}'
+                fields: *cta_fields
+              - name: nextEvent
+                label: Next event
+                widget: object
+                required: false
+                summary: '{{fields.date}} — {{fields.label}}'
+                fields:
+                  - name: date
+                    label: Date
+                    widget: datetime
+                    type: date
+                    format: YYYY-MM-DD
+                  - name: label
+                    label: Label
+                    widget: string
+                    hint: e.g. “Tiekamies 12. septembrī pl. 9:00”.
+                  - name: kicker
+                    label: Kicker
+                    widget: string
+                    required: false
+                    default: TLBSS ziņas
+                    hint: Small text above the label.
+          - name: textImage
+            label: Text & Image
+            description: Two columns — heading, text and button beside a photo with an optional round badge.
+            summary: 'Text & Image — {{fields.heading}}'
+            fields:
+              - name: anchor
+                label: Section ID
+                widget: string
+                required: false
+                pattern: ['^[a-z0-9-]*$', 'Lowercase letters, numbers and dashes only']
+                hint: Optional. Lets links jump here, e.g. `skola` → `/#skola`.
+              - name: eyebrow
+                label: Eyebrow
+                widget: string
+                required: false
+              - name: heading
+                label: Heading
+                widget: string
+              - name: highlight
+                label: Highlighted words
+                widget: string
+                required: false
+                hint: Part of the heading to underline with the accent marker, typed exactly as it appears in the heading, e.g. `sestdienas`.
+              - name: body
+                label: Text
+                widget: markdown
+                required: false
+                buttons: [bold, italic, link, bulleted-list, numbered-list]
+                editor_components: []
+              - name: cta
+                label: Button
+                widget: object
+                required: false
+                summary: '{{fields.label}} → {{fields.href}}'
+                fields: *cta_fields
+              - name: image
+                label: Image
+                widget: image
+                required: false
+              - name: imageAlt
+                label: Image description
+                widget: string
+                required: false
+                hint: Describe the photo for screen readers. Leave empty if it’s purely decorative.
+              - name: imagePosition
+                label: Image position
+                widget: select
+                default: right
+                options:
+                  - { label: Right, value: right }
+                  - { label: Left, value: left }
+              - name: badge
+                label: Badge
+                widget: object
+                required: false
+                hint: Round accent badge on the photo. Hidden when both fields are empty.
+                fields:
+                  - name: value
+                    label: Value
+                    widget: string
+                    required: false
+                    hint: Large text, e.g. `75+`.
+                  - name: label
+                    label: Label
+                    widget: text
+                    required: false
+                    hint: Small text below. Line breaks are kept, e.g. “gadi” / “Toronto”.
+          - name: featureCards
+            label: Feature cards
+            description: Heading with a row of image cards (title, text, optional link).
+            summary: 'Feature cards — {{fields.heading}}'
+            fields:
+              - name: anchor
+                label: Section ID
+                widget: string
+                required: false
+                pattern: ['^[a-z0-9-]*$', 'Lowercase letters, numbers and dashes only']
+                hint: Optional. Lets links jump here, e.g. `kapec` → `/#kapec`.
+              - name: eyebrow
+                label: Eyebrow
+                widget: string
+                required: false
+              - name: heading
+                label: Heading
+                widget: string
+                required: false
+              - name: numbered
+                label: Show numbers
+                widget: boolean
+                default: true
+                hint: Shows 01, 02, 03… above each card title.
+              - name: cards
+                label: Cards
+                label_singular: Card
+                widget: list
+                min: 1
+                summary: '{{fields.title}}'
+                fields:
+                  - name: image
+                    label: Image
+                    widget: image
+                    required: false
+                  - name: imageAlt
+                    label: Image description
+                    widget: string
+                    required: false
+                    hint: Describe the photo for screen readers. Leave empty if it’s purely decorative.
+                  - name: title
+                    label: Title
+                    widget: string
+                  - name: text
+                    label: Text
+                    widget: text
+                    required: false
+                  - name: href
+                    label: Link
+                    widget: string
+                    required: false
+                    hint: Optional. Makes the whole card clickable.
+                  - name: highlight
+                    label: Accent colour
+                    widget: boolean
+                    default: false
+                    hint: Fills the card with the accent colour to make it stand out.
+          - name: quickLinks
+            label: Quick links
+            description: Heading with a grid of clickable link cards.
+            summary: 'Quick links — {{fields.heading}}'
+            fields:
+              - name: anchor
+                label: Section ID
+                widget: string
+                required: false
+                pattern: ['^[a-z0-9-]*$', 'Lowercase letters, numbers and dashes only']
+                hint: Optional. Lets links jump here, e.g. `saites` → `/#saites`.
+              - name: eyebrow
+                label: Eyebrow
+                widget: string
+                required: false
+              - name: heading
+                label: Heading
+                widget: string
+                required: false
+              - name: links
+                label: Links
+                label_singular: Link
+                widget: list
+                min: 1
+                summary: '{{fields.title}} → {{fields.href}}'
+                fields:
+                  - name: title
+                    label: Title
+                    widget: string
+                  - name: text
+                    label: Text
+                    widget: text
+                    required: false
+                  - name: href
+                    label: Link
+                    widget: string
+                    hint: A path like `/stundu-plans`, a file in `/uploads/…`, or a full URL.
+                  - name: highlight
+                    label: Accent colour
+                    widget: boolean
+                    default: false
+          - name: faq
+            label: FAQ
+            description: Questions and answers that expand on click, with an optional contact box.
+            summary: 'FAQ — {{fields.heading}}'
+            fields:
+              - name: anchor
+                label: Section ID
+                widget: string
+                required: false
+                default: jautajumi
+                pattern: ['^[a-z0-9-]*$', 'Lowercase letters, numbers and dashes only']
+                hint: Optional. Lets links jump here, e.g. `jautajumi` → `/#jautajumi`.
+              - name: eyebrow
+                label: Eyebrow
+                widget: string
+                required: false
+              - name: heading
+                label: Heading
+                widget: string
+                required: false
+              - name: contact
+                label: Contact box
+                widget: object
+                required: false
+                hint: Shown under the heading. Hidden when the title is empty.
+                fields:
+                  - name: title
+                    label: Title
+                    widget: string
+                    required: false
+                  - name: text
+                    label: Text
+                    widget: text
+                    required: false
+                  - name: button
+                    label: Button
+                    widget: object
+                    required: false
+                    summary: '{{fields.label}} → {{fields.href}}'
+                    fields: *cta_fields
+              - name: items
+                label: Questions
+                label_singular: Question
+                widget: list
+                min: 1
+                summary: '{{fields.question}}'
+                fields:
+                  - name: question
+                    label: Question
+                    widget: string
+                  - name: answer
+                    label: Answer
+                    widget: markdown
+                    buttons: [bold, italic, link, bulleted-list, numbered-list]
+                    editor_components: []
+                  - name: open
+                    label: Open by default
+                    widget: boolean
+                    default: false
+          - name: ctaPanel
+            label: CTA panel
+            description: Coloured panel with a heading and columns of text and buttons.
+            summary: 'CTA panel — {{fields.heading}}'
+            fields:
+              - name: anchor
+                label: Section ID
+                widget: string
+                required: false
+                pattern: ['^[a-z0-9-]*$', 'Lowercase letters, numbers and dashes only']
+                hint: Optional. Lets links jump here, e.g. `atbalstit` → `/#atbalstit`.
+              - name: tone
+                label: Background
+                widget: select
+                default: accent
+                options:
+                  - { label: Accent (yellow), value: accent }
+                  - { label: Soft (light cream), value: soft }
+              - name: eyebrow
+                label: Eyebrow
+                widget: string
+                required: false
+              - name: heading
+                label: Heading
+                widget: string
+              - name: columns
+                label: Columns
+                label_singular: Column
+                widget: list
+                required: false
+                max: 3
+                summary: '{{fields.title}}'
+                fields:
+                  - name: title
+                    label: Title
+                    widget: string
+                  - name: text
+                    label: Text
+                    widget: text
+                    required: false
+                  - name: button
+                    label: Button
+                    widget: object
+                    required: false
+                    summary: '{{fields.label}} → {{fields.href}}'
+                    fields:
+                      - name: label
+                        label: Label
+                        widget: string
+                      - name: href
+                        label: Link
+                        widget: string
+                      - name: style
+                        label: Style
+                        widget: select
+                        default: outline
+                        options:
+                          - { label: Outline, value: outline }
+                          - { label: Solid dark with arrow, value: dark }
+          - name: calendar
+            label: School calendar
+            description: Interactive month-by-month calendar for a school year.
+            summary: 'Calendar — {{fields.heading}}'
+            fields:
+              - name: anchor
+                label: Section ID
+                widget: string
+                required: false
+                default: kalendars
+                pattern: ['^[a-z0-9-]*$', 'Lowercase letters, numbers and dashes only']
+                hint: Optional. Lets links jump here, e.g. `kalendars` → `/#kalendars`.
+              - name: eyebrow
+                label: Eyebrow
+                widget: string
+                required: false
+              - name: heading
+                label: Heading
+                widget: string
+                default: Skolas kalendārs
+              - name: calendar
+                label: School year
+                widget: relation
+                collection: calendars
+                value_field: '{{slug}}'
+                display_fields: [title]
+                search_fields: [title]
+                hint: Dates are edited under **Calendars** in the sidebar.
+              - name: labels
+                label: Labels
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: schoolDay, label: School day, widget: string, default: Skolas diena }
+                  - { name: event, label: Event, widget: string, default: Sarīkojums }
+                  - { name: noSchool, label: No school, widget: string, default: Mācības nenotiek }
+                  - { name: pizza, label: Pizza day, widget: string, default: Picas diena }
+              - name: emptyText
+                label: Text when a month has no entries
+                widget: string
+                required: false
+                default: Šajā mēnesī — parastas skolas dienas katru sestdienu.
+              - name: note
+                label: Note under the list
+                widget: text
+                required: false
+          - name: richText
+            label: Rich text
+            description: Free-form formatted text.
+            summary: '{{fields.body | truncate(60)}}'
+            fields:
+              - name: body
+                label: Body
+                widget: markdown
+
+  # ---------------------------------------------------------------------------
+  # Calendars: one entry per school year, used by the School calendar block.
+  # Every Saturday from the first to the last school day is a school day
+  # unless a "No school" entry covers it.
+  # ---------------------------------------------------------------------------
+  - name: calendars
+    label: Calendars
+    label_singular: School year
+    folder: src/content/calendars
+    format: json
+    extension: json
+    create: true
+    slug: '{{slug}}'
+    identifier_field: title
+    sortable_fields: [title, firstDay]
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        hint: e.g. “2026./2027. mācību gads”.
+      - name: firstDay
+        label: First school day
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+      - name: lastDay
+        label: Last school day
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+      - name: entries
+        label: Dates
+        label_singular: Date
+        widget: list
+        required: false
+        summary: '{{fields.date}} · {{fields.status}} · {{fields.title}}'
+        fields:
+          - name: date
+            label: Date
+            widget: datetime
+            type: date
+            format: YYYY-MM-DD
+          - name: endDate
+            label: End date
+            widget: datetime
+            type: date
+            format: YYYY-MM-DD
+            required: false
+            hint: Optional. For breaks or multi-day entries; every day up to and including this date is marked.
+          - name: status
+            label: Type
+            widget: select
+            default: event
+            options:
+              - { label: Event (Sarīkojums), value: event }
+              - { label: No school (Mācības nenotiek), value: noSchool }
+              - { label: Pizza day, value: pizza }
+          - name: title
+            label: Title
+            widget: string
+
+  # ---------------------------------------------------------------------------
+  # Site-wide settings
+  # ---------------------------------------------------------------------------
+  - name: settings
+    label: Settings
+    files:
+      - name: site
+        label: Site
+        file: src/content/settings/site.json
+        format: json
+        fields:
+          - name: siteTitle
+            label: Site title
+            widget: string
+          - name: logo
+            label: Logo
+            widget: image
+            required: false
+          - name: nav
+            label: Navigation
+            label_singular: Link
+            widget: list
+            required: false
+            summary: '{{fields.label}} → {{fields.href}}'
+            fields:
+              - name: label
+                label: Label
+                widget: string
+              - name: href
+                label: URL
+                widget: string
+          - name: navCta
+            label: Navigation button
+            widget: object
+            required: false
+            summary: '{{fields.label}} → {{fields.href}}'
+            fields:
+              - name: label
+                label: Label
+                widget: string
+              - name: href
+                label: URL
+                widget: string
+          - name: footer
+            label: Footer
+            widget: object
+            fields:
+              - name: dark
+                label: Dark background
+                widget: boolean
+                default: true
+              - name: anchor
+                label: Section ID
+                widget: string
+                required: false
+                default: kontakti
+                pattern: ['^[a-z0-9-]*$', 'Lowercase letters, numbers and dashes only']
+                hint: Lets links jump to the footer, e.g. `kontakti` → `#kontakti`.
+              - name: title
+                label: Title
+                widget: string
+                required: false
+              - name: description
+                label: Description
+                widget: text
+                required: false
+              - name: columns
+                label: Columns
+                label_singular: Column
+                widget: list
+                required: false
+                max: 4
+                summary: '{{fields.heading}}'
+                fields:
+                  - name: heading
+                    label: Heading
+                    widget: string
+                  - name: items
+                    label: Lines
+                    label_singular: Line
+                    widget: list
+                    summary: '{{fields.label}}'
+                    fields:
+                      - name: label
+                        label: Text
+                        widget: string
+                      - name: href
+                        label: Link
+                        widget: string
+                        required: false
+                        hint: Optional. e.g. `/about`, `#kalendars`, `mailto:name@example.com`, `tel:+14165551234` or a full URL. Leave empty for plain text such as an address line.
+              - name: copyright
+                label: Copyright line
+                widget: string
+                required: false
+                hint: '`{year}` is replaced with the current year.'

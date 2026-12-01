@@ -1,0 +1,17 @@
+{
+  "title": "Par mums",
+  "description": "Par Toronto Latviešu Sestdienas Skolu.",
+  "blocks": [
+    {
+      "type": "textImage",
+      "eyebrow": "Par mums",
+      "heading": "Mūsu stāsts",
+      "body": "Piemērs ar attēlu kreisajā pusē un bez nozīmītes.",
+      "image": "https://www.torontolatviesuskola.com/files/drawing.jpeg",
+      "imageAlt": "",
+      "imagePosition": "left",
+      "cta": { "label": "", "href": "" },
+      "badge": { "value": "", "label": "" }
+    }
+  ]
+}
