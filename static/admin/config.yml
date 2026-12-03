@@ -13,6 +13,10 @@ backend:
   # Content edits from the CMS go straight to production. Code changes follow
   # feature/* → develop (staging) → master (production).
   branch: master
+  # Sign-in goes through Sveltia CMS Additions on Cloudflare Workers, so editors
+  # can use a username and password instead of a GitHub account.
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.alekskenins.workers.dev
 
 media_folder: static/uploads
 public_folder: /uploads
