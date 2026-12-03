@@ -48,3 +48,7 @@ Pick an adapter in `vite.config.ts` (currently `adapter-auto`) for your host. Co
 | `master` | Production — `develop` is merged here to release |
 
 The CMS (`backend` in `static/admin/config.yml`) commits content edits to `akenins/tlbss-sveltia` on `master`, so content goes live without passing through staging. Merge `master` back into `develop` from time to time so staging has the latest content.
+
+## CMS sign-in
+
+The live `/admin` signs in through [Sveltia CMS Additions](https://sveltiacms.app/en/docs/additions), a Cloudflare Worker at `https://sveltia-cms-additions.alekskenins.workers.dev` (its config lives in a separate `sveltia-cms-additions` repo). Editors don't need GitHub accounts: admins add them under **Administration → Users** in the CMS with a username and temporary password. The admin secret that unlocks the setup wizard is kept in a password manager, not in this repo.
