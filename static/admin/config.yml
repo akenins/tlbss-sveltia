@@ -9,8 +9,10 @@
 
 backend:
   name: github
-  repo: OWNER/REPO # TODO: set to your GitHub repo before deploying
-  branch: main
+  repo: akenins/tlbss-sveltia
+  # Content edits from the CMS go straight to production. Code changes follow
+  # feature/* → develop (staging) → master (production).
+  branch: master
 
 media_folder: static/uploads
 public_folder: /uploads

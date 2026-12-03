@@ -37,4 +37,14 @@ npm run dev
 
 ## Deploying
 
-Set `backend.repo` in `static/admin/config.yml` to your GitHub repo, then pick an adapter in `vite.config.ts` (currently `adapter-auto`). Content is bundled at build time, so each CMS commit should trigger a rebuild.
+Pick an adapter in `vite.config.ts` (currently `adapter-auto`) for your host. Content is bundled at build time, so each CMS commit should trigger a rebuild.
+
+## Branches
+
+| Branch | Purpose |
+| --- | --- |
+| `feature/{feature-name}` | New work, branched from `develop` |
+| `develop` | Staging — features are merged here first |
+| `master` | Production — `develop` is merged here to release |
+
+The CMS (`backend` in `static/admin/config.yml`) commits content edits to `akenins/tlbss-sveltia` on `master`, so content goes live without passing through staging. Merge `master` back into `develop` from time to time so staging has the latest content.
