@@ -50,6 +50,78 @@
       "endDate": "",
       "status": "pizza",
       "title": "Picas diena"
+    },
+    {
+      "date": "2027-01-31",
+      "endDate": "",
+      "status": "event",
+      "title": "Draudzīgais aicinājums (12:00-1:30)"
+    },
+    {
+      "date": "2027-02-06",
+      "endDate": "",
+      "status": "event",
+      "title": "Pankūku pusdienas (11:30-12:10)"
+    },
+    {
+      "date": "2027-02-13",
+      "endDate": "",
+      "status": "noSchool",
+      "title": "Ģimenes diena"
+    },
+    {
+      "date": "2027-02-27",
+      "endDate": "",
+      "status": "pizza",
+      "title": "Picas diena"
+    },
+    {
+      "date": "2027-03-13",
+      "endDate": "2027-03-20",
+      "status": "noSchool",
+      "title": "Pavasara brīvdienas"
+    },
+    {
+      "date": "2027-03-27",
+      "endDate": "",
+      "status": "noSchool",
+      "title": "Lieldienas"
+    },
+    {
+      "date": "2027-04-03",
+      "endDate": "",
+      "status": "pizza",
+      "title": "Picas diena"
+    },
+    {
+      "date": "2027-05-01",
+      "endDate": "",
+      "status": "event",
+      "title": "Balto galdautu svētki (11:45-12:10)"
+    },
+    {
+      "date": "2027-05-08",
+      "endDate": "",
+      "status": "pizza",
+      "title": "Picas diena"
+    },
+    {
+      "date": "2027-05-15",
+      "endDate": "",
+      "status": "event",
+      "title": "Saldejuma ballīte"
+    },
+    {
+      "date": "2027-05-22",
+      "endDate": "",
+      "status": "noSchool",
+      "title": "Viktorijas diena"
+    },
+    {
+      "date": "2027-05-29",
+      "endDate": "",
+      "status": "event",
+      "title": "Skolas 76. Mācību gada noslēguma svinības"
     }
   ]
 }
