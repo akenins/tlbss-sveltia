@@ -40,6 +40,12 @@
       "title": "Mārtiņu tirgus centrā"
     },
     {
+      "date": "2026-11-07",
+      "endDate": "",
+      "status": "note",
+      "title": "Lielie bērni Saulainē"
+    },
+    {
       "date": "2026-11-14",
       "endDate": "",
       "status": "event",
@@ -56,6 +62,12 @@
       "endDate": "",
       "status": "event",
       "title": "Ziemassvētku svinēšana - Jāņa baznīcā"
+    },
+    {
+      "date": "2027-01-16",
+      "endDate": "",
+      "status": "storyCorner",
+      "title": ""
     },
     {
       "date": "2027-01-23",
@@ -134,12 +146,6 @@
       "endDate": "",
       "status": "event",
       "title": "Skolas 76. mācību gada noslēguma svinības"
-    },
-    {
-      "date": "2026-11-07",
-      "endDate": "",
-      "status": "note",
-      "title": "Lielie bērni Saulainē"
     }
   ]
 }
