@@ -13,7 +13,7 @@
       "date": "2026-09-26",
       "endDate": "",
       "status": "pizza",
-      "title": "Picas diena"
+      "title": ""
     },
     {
       "date": "2026-10-10",
@@ -25,7 +25,7 @@
       "date": "2026-10-24",
       "endDate": "",
       "status": "pizza",
-      "title": "Picas diena"
+      "title": ""
     },
     {
       "date": "2026-10-31",
@@ -40,6 +40,12 @@
       "title": "Mārtiņu tirgus centrā"
     },
     {
+      "date": "2026-11-07",
+      "endDate": "",
+      "status": "note",
+      "title": "Lielie bērni Saulainē"
+    },
+    {
       "date": "2026-11-14",
       "endDate": "",
       "status": "event",
@@ -49,7 +55,7 @@
       "date": "2026-11-28",
       "endDate": "",
       "status": "pizza",
-      "title": "Picas diena"
+      "title": ""
     },
     {
       "date": "2026-12-12",
@@ -58,16 +64,34 @@
       "title": "Ziemassvētku svinēšana - Jāņa baznīcā"
     },
     {
+      "date": "2027-01-16",
+      "endDate": "",
+      "status": "storyCorner",
+      "title": ""
+    },
+    {
       "date": "2027-01-23",
       "endDate": "",
       "status": "pizza",
-      "title": "Picas diena"
+      "title": ""
     },
     {
-      "date": "2027-01-31",
+      "date": "2027-01-30",
+      "endDate": "",
+      "status": "storyCorner",
+      "title": ""
+    },
+    {
+      "date": "2027-01-30",
       "endDate": "",
       "status": "event",
       "title": "Draudzīgais aicinājums (12:00-1:30)"
+    },
+    {
+      "date": "2027-02-20",
+      "endDate": "",
+      "status": "storyCorner",
+      "title": ""
     },
     {
       "date": "2027-02-06",
@@ -85,7 +109,13 @@
       "date": "2027-02-27",
       "endDate": "",
       "status": "pizza",
-      "title": "Picas diena"
+      "title": ""
+    },
+    {
+      "date": "2027-03-06",
+      "endDate": "",
+      "status": "storyCorner",
+      "title": ""
     },
     {
       "date": "2027-03-13",
@@ -102,8 +132,26 @@
     {
       "date": "2027-04-03",
       "endDate": "",
+      "status": "storyCorner",
+      "title": ""
+    },
+    {
+      "date": "2027-04-03",
+      "endDate": "",
       "status": "pizza",
-      "title": "Picas diena"
+      "title": ""
+    },
+    {
+      "date": "2027-04-17",
+      "endDate": "",
+      "status": "storyCorner",
+      "title": ""
+    },
+    {
+      "date": "2027-05-01",
+      "endDate": "",
+      "status": "storyCorner",
+      "title": ""
     },
     {
       "date": "2027-05-01",
@@ -115,7 +163,13 @@
       "date": "2027-05-08",
       "endDate": "",
       "status": "pizza",
-      "title": "Picas diena"
+      "title": ""
+    },
+    {
+      "date": "2027-05-15",
+      "endDate": "",
+      "status": "storyCorner",
+      "title": ""
     },
     {
       "date": "2027-05-15",
