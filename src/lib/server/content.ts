@@ -1,4 +1,4 @@
-import { torontoToday } from '#lib/calendar.ts';
+import { nextCalendarEvent, torontoToday } from '#lib/calendar.ts';
 import type { Block, Page, SchoolYear, SiteSettings } from '#lib/types.ts';
 
 /**
@@ -52,6 +52,9 @@ export function getCalendar(slug: string): SchoolYear | undefined {
 function resolveBlock(block: Block): Block {
 	if (block.type === 'calendar') {
 		return { ...block, schoolYear: getCalendar(block.calendar) ?? null, today: torontoToday() };
+	}
+	if (block.type === 'hero') {
+		return { ...block, calendarEvent: nextCalendarEvent([...calendars.values()], torontoToday()) };
 	}
 	return block;
 }

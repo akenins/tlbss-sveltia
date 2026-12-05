@@ -4,11 +4,28 @@
 	import { dayAndMonth, hasLink } from '#lib/format.ts';
 	import type { HeroBlock } from '#lib/types.ts';
 
-	let { eyebrow, heading, lede, image, primaryCta, secondaryCta, nextEvent }: HeroBlock =
-		$props();
+	let {
+		eyebrow,
+		heading,
+		lede,
+		image,
+		primaryCta,
+		secondaryCta,
+		nextEvent,
+		calendarEvent
+	}: HeroBlock = $props();
 
-	const eventDate = $derived(dayAndMonth(nextEvent?.date));
-	const showEvent = $derived(Boolean(eventDate && nextEvent?.label));
+	// The editor's text wins. With label and kicker both empty, show the next
+	// event from the school calendar instead.
+	const event = $derived.by(() => {
+		if (nextEvent?.label?.trim() || nextEvent?.kicker?.trim()) return nextEvent;
+		if (calendarEvent) {
+			return { date: calendarEvent.date, label: calendarEvent.title, kicker: 'Nākamais pasākums' };
+		}
+		return null;
+	});
+	const eventDate = $derived(dayAndMonth(event?.date));
+	const showEvent = $derived(Boolean(eventDate && event?.label));
 </script>
 
 <section class="hero">
@@ -39,17 +56,17 @@
 				{/if}
 			</div>
 
-			{#if showEvent && eventDate && nextEvent}
+			{#if showEvent && eventDate && event}
 				<aside class="event" aria-label="Nākamais pasākums">
-					<time class="date" datetime={nextEvent.date}>
+					<time class="date" datetime={event.date}>
 						<span class="day">{eventDate.day}</span>
 						<span class="month">{eventDate.month}</span>
 					</time>
 					<div class="event-text">
-						{#if nextEvent.kicker}
-							<span class="kicker">{nextEvent.kicker}</span>
+						{#if event.kicker}
+							<span class="kicker">{event.kicker}</span>
 						{/if}
-						<span class="event-label">{nextEvent.label}</span>
+						<span class="event-label">{event.label}</span>
 					</div>
 				</aside>
 			{/if}
