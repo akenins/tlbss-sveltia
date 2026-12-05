@@ -222,7 +222,8 @@
 				<h3>{month.name}</h3>
 				{#if monthEntries.length}
 					<ul class="entry-list">
-						{#each monthEntries as entry (entry.date + entry.title)}
+						<!-- Keyed by position: editors can add two entries with the same date and title. -->
+						{#each monthEntries as entry, i (i)}
 							{@const badge = dayAndMonth(entry.date)}
 							{@const focused = focusDate ? entryCovers(entry, focusDate) : false}
 							<li>

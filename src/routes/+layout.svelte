@@ -29,7 +29,8 @@
 
 		{#if settings.nav.length}
 			<div class="links">
-				{#each settings.nav as link (link.href)}
+				<!-- Keyed by position: editors can add two links with the same URL. -->
+				{#each settings.nav as link, i (i)}
 					<a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
 						{link.label}
 					</a>
