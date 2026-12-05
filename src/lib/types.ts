@@ -17,12 +17,15 @@ export interface HeroBlock {
 	image?: string;
 	primaryCta?: Cta | null;
 	secondaryCta?: Cta | null;
+	/** Shown as typed. When `label` and `kicker` are both empty, `calendarEvent` is shown instead. */
 	nextEvent?: {
 		/** YYYY-MM-DD */
 		date?: string;
 		label?: string;
 		kicker?: string;
 	} | null;
+	/** Added on the server: the next "event" entry from the school calendars. */
+	calendarEvent?: CalendarEntry | null;
 }
 
 /** Two columns: heading, markdown text and button beside an image with an optional badge. */
