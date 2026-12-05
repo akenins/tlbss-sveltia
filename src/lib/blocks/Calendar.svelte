@@ -30,13 +30,14 @@
 		today: serverToday
 	}: CalendarBlock = $props();
 
-	const STATUSES: CalendarStatus[] = ['event', 'noSchool', 'pizza'];
+	const STATUSES: CalendarStatus[] = ['event', 'noSchool', 'pizza', 'storyCorner'];
 
 	const text = $derived({
 		schoolDay: labels?.schoolDay || 'Skolas diena',
 		event: labels?.event || 'Sarīkojums',
 		noSchool: labels?.noSchool || 'Mācības nenotiek',
-		pizza: labels?.pizza || 'Picas diena'
+		pizza: labels?.pizza || 'Picas diena',
+		storyCorner: labels?.storyCorner || 'Stāstu Stūris'
 	});
 
 	// The server renders with its own "today"; the browser then swaps in the
@@ -221,7 +222,8 @@
 				<h3>{month.name}</h3>
 				{#if monthEntries.length}
 					<ul class="entry-list">
-						{#each monthEntries as entry (entry.date + entry.title)}
+						<!-- Keyed by position: editors can add two entries with the same date and title. -->
+						{#each monthEntries as entry, i (i)}
 							{@const badge = dayAndMonth(entry.date)}
 							{@const focused = focusDate ? entryCovers(entry, focusDate) : false}
 							<li>
@@ -338,6 +340,9 @@
 	}
 	.dot--pizza {
 		background: var(--color-pizza);
+	}
+	.dot--storyCorner {
+		background: var(--color-story);
 	}
 
 	/* Panel */
@@ -595,6 +600,9 @@
 	}
 	.entry--pizza .badge {
 		background: var(--color-pizza-soft);
+	}
+	.entry--storyCorner .badge {
+		background: var(--color-story-soft);
 	}
 	.entry--focused .badge {
 		background: var(--color-accent);

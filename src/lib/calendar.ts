@@ -175,3 +175,15 @@ export function formatEntryDate(entry: CalendarEntry): string {
 	};
 	return entry.endDate ? `${fmt(entry.date)} – ${fmt(entry.endDate)}` : fmt(entry.date);
 }
+
+/**
+ * The first "event" entry across all school years that hasn't ended by
+ * `today`, or null when there is none.
+ */
+export function nextCalendarEvent(years: SchoolYear[], today: string): CalendarEntry | null {
+	const upcoming = years
+		.flatMap((year) => cleanEntries(year.entries))
+		.filter((e) => e.status === 'event' && entryEnd(e) >= today)
+		.sort((a, b) => a.date.localeCompare(b.date));
+	return upcoming[0] ?? null;
+}

@@ -102,22 +102,27 @@ collections:
                 widget: object
                 required: false
                 summary: '{{fields.date}} — {{fields.label}}'
+                hint: >-
+                  Leave Label and Kicker empty to show the next Event (Sarīkojums) from the
+                  school calendar automatically. Fill in Label to show your own text instead.
                 fields:
                   - name: date
                     label: Date
                     widget: datetime
                     type: date
                     format: YYYY-MM-DD
+                    required: false
+                    hint: Only used with your own Label.
                   - name: label
                     label: Label
                     widget: string
-                    hint: e.g. “Tiekamies 12. septembrī pl. 9:00”.
+                    required: false
+                    hint: e.g. “Tiekamies 12. septembrī pl. 9:00”. Leave empty, with Kicker, to use the calendar.
                   - name: kicker
                     label: Kicker
                     widget: string
                     required: false
-                    default: TLBSS ziņas
-                    hint: Small text above the label.
+                    hint: Small text above the label, e.g. “TLBSS ziņas”.
           - name: textImage
             label: Text & Image
             description: Two columns — heading, text and button beside a photo with an optional round badge.
@@ -438,6 +443,7 @@ collections:
                   - { name: event, label: Event, widget: string, default: Sarīkojums }
                   - { name: noSchool, label: No school, widget: string, default: Mācības nenotiek }
                   - { name: pizza, label: Pizza day, widget: string, default: Picas diena }
+                  - { name: storyCorner, label: Story Corner, widget: string, default: Stāstu Stūris }
               - name: emptyText
                 label: Text when a month has no entries
                 widget: string
@@ -513,6 +519,7 @@ collections:
               - { label: Event (Sarīkojums), value: event }
               - { label: No school (Mācības nenotiek), value: noSchool }
               - { label: Pizza day, value: pizza }
+              - { label: Story Corner (Stāstu Stūris), value: storyCorner }
           - name: title
             label: Title
             widget: string
