@@ -2,5 +2,54 @@
   "title": "2026./2027. mācību gads",
   "firstDay": "2026-09-12",
   "lastDay": "2027-06-05",
-  "entries": []
+  "entries": [
+    {
+      "date": "2026-09-12",
+      "endDate": "",
+      "status": "event",
+      "title": "Pirmā skolas diena"
+    },
+    {
+      "date": "2026-09-26",
+      "endDate": "",
+      "status": "pizza",
+      "title": "Picas diena"
+    },
+    {
+      "date": "2026-10-10",
+      "endDate": "",
+      "status": "noSchool",
+      "title": "Pateicības diena"
+    },
+    {
+      "date": "2026-10-24",
+      "endDate": "",
+      "status": "pizza",
+      "title": "Picas diena"
+    },
+    {
+      "date": "2026-11-14",
+      "endDate": "",
+      "status": "event",
+      "title": "18. novembra svinēšana (10:00-12:00)"
+    },
+    {
+      "date": "2026-11-28",
+      "endDate": "",
+      "status": "pizza",
+      "title": "Picas diena"
+    },
+    {
+      "date": "2026-12-12",
+      "endDate": "",
+      "status": "event",
+      "title": "Ziemassvētku svinēšana - Jāņa baznīcā"
+    },
+    {
+      "date": "2027-01-23",
+      "endDate": "",
+      "status": "pizza",
+      "title": "Picas diena"
+    }
+  ]
 }
