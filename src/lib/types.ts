@@ -116,7 +116,7 @@ export interface FaqBlock {
 	items: FaqItem[];
 }
 
-export type CalendarStatus = 'event' | 'noSchool' | 'pizza';
+export type CalendarStatus = 'event' | 'noSchool' | 'pizza' | 'storyCorner';
 
 export interface CalendarEntry {
 	/** YYYY-MM-DD */

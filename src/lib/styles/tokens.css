@@ -24,6 +24,8 @@
 	--color-off: #9aa5b4; /* calendar: no-school dot */
 	--color-pizza: #3b82c4; /* calendar: pizza day dot */
 	--color-pizza-soft: #e4eef8; /* calendar: pizza day badge */
+	--color-story: #3f9e6e; /* calendar: Story Corner dot */
+	--color-story-soft: #e3f2ea; /* calendar: Story Corner badge */
 
 	/* Typography */
 	--font-body: 'Barlow', system-ui, sans-serif;
