@@ -2,14 +2,35 @@
   "siteTitle": "TLBSS",
   "logo": "https://www.torontolatviesuskola.com/images/TLBSS-logo.png",
   "nav": [
-    { "label": "Sākums", "href": "/" },
-    { "label": "Par mums", "href": "/about" },
-    { "label": "Stundu plāns", "href": "/#saites" },
-    { "label": "Kalendārs", "href": "/#kalendars" },
-    { "label": "Jautājumi", "href": "/#jautajumi" },
-    { "label": "Kontakti", "href": "#kontakti" }
+    {
+      "label": "Sākums",
+      "href": "/"
+    },
+    {
+      "label": "Par mums",
+      "href": "/about"
+    },
+    {
+      "label": "Stundu plāns",
+      "href": "/#saites"
+    },
+    {
+      "label": "Kalendārs",
+      "href": "/#kalendars"
+    },
+    {
+      "label": "Jautājumi",
+      "href": "/#jautajumi"
+    },
+    {
+      "label": "Kontakti",
+      "href": "#kontakti"
+    }
   ],
-  "navCta": { "label": "Atbalstīt", "href": "/#atbalstit" },
+  "navCta": {
+    "label": "Atbalstīt",
+    "href": "/#atbalstit"
+  },
   "footer": {
     "dark": true,
     "anchor": "kontakti",
@@ -19,26 +40,56 @@
       {
         "heading": "Adrese",
         "items": [
-          { "label": "4 Credit Union Drive" },
-          { "label": "North York, Ontario" },
-          { "label": "M4A 2N8" }
+          {
+            "label": "4 Credit Union Drive",
+            "href": ""
+          },
+          {
+            "label": "North York, Ontario",
+            "href": ""
+          },
+          {
+            "label": "M4A 2N8",
+            "href": ""
+          }
         ]
       },
       {
         "heading": "Kontakti",
         "items": [
-          { "label": "tlbsskola@gmail.com", "href": "mailto:tlbsskola@gmail.com" },
-          { "label": "ilzemaksina@gmail.com", "href": "mailto:ilzemaksina@gmail.com" },
-          { "label": "Facebook", "href": "https://www.facebook.com/" }
+          {
+            "label": "tlbsskola@gmail.com",
+            "href": "mailto:tlbsskola@gmail.com"
+          },
+          {
+            "label": "ilzemaksina@gmail.com",
+            "href": "mailto:ilzemaksina@gmail.com"
+          },
+          {
+            "label": "Facebook",
+            "href": "https://www.facebook.com/p/Sestdienas-Skola-100010390501043/"
+          }
         ]
       },
       {
         "heading": "Saites",
         "items": [
-          { "label": "Par mums", "href": "/#skola" },
-          { "label": "Kalendārs", "href": "/#kalendars" },
-          { "label": "Stundu plāns", "href": "/#saites" },
-          { "label": "Atbalstīt", "href": "/#atbalstit" }
+          {
+            "label": "Par mums",
+            "href": "/#skola"
+          },
+          {
+            "label": "Kalendārs",
+            "href": "/#kalendars"
+          },
+          {
+            "label": "Stundu plāns",
+            "href": "/#saites"
+          },
+          {
+            "label": "Atbalstīt",
+            "href": "/#atbalstit"
+          }
         ]
       }
     ],
