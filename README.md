@@ -37,7 +37,14 @@ npm run dev
 
 ## Deploying
 
-Pick an adapter in `vite.config.ts` (currently `adapter-auto`) for your host. Content is bundled at build time, so each CMS commit should trigger a rebuild.
+The site is hosted on Vercel (`adapter-auto` in `vite.config.ts` detects it). Vercel deploys `master` to production when it changes. Content is bundled at build time, so every CMS commit needs a new deployment.
+
+Vercel blocks deployments of CMS commits, because their author isn't a Vercel user. The **Deploy CMS edits** GitHub Action (`.github/workflows/deploy-cms-commits.yml`) deploys them through a Vercel deploy hook instead. To set it up:
+
+1. In Vercel, open the project's **Settings → Git → Deploy Hooks** and create a hook for the `master` branch.
+2. In GitHub, open the repository's **Settings → Secrets and variables → Actions** and save the hook's URL as a secret named `VERCEL_DEPLOY_HOOK`.
+
+Treat the hook URL like a password: anyone who has it can trigger deployments.
 
 ## Branches
 
