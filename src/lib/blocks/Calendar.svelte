@@ -30,15 +30,30 @@
 		today: serverToday
 	}: CalendarBlock = $props();
 
-	const STATUSES: CalendarStatus[] = ['event', 'noSchool', 'pizza', 'storyCorner'];
+	const STATUSES: CalendarStatus[] = ['event', 'noSchool', 'pizza', 'storyCorner', 'note'];
 
 	const text = $derived({
 		schoolDay: labels?.schoolDay || 'Skolas diena',
 		event: labels?.event || 'Sarīkojums',
 		noSchool: labels?.noSchool || 'Mācības nenotiek',
 		pizza: labels?.pizza || 'Picas diena',
-		storyCorner: labels?.storyCorner || 'Stāstu Stūris'
+		storyCorner: labels?.storyCorner || 'Stāstu Stūris',
+		note: labels?.note || 'Piezīme'
 	});
+
+	/** An entry's title, or its type's name when the title is empty (e.g. a plain Pizza day). */
+	function titleOf(entry: CalendarEntry): string {
+		return entry.title?.trim() || text[entry.status];
+	}
+
+	/**
+	 * The small line under an entry's title: its type and date range. The type is
+	 * left out when it's already the title line.
+	 */
+	function tagOf(entry: CalendarEntry): string {
+		const parts = [entry.title?.trim() && text[entry.status], entry.endDate && formatEntryDate(entry)];
+		return parts.filter(Boolean).join(' · ');
+	}
 
 	// The server renders with its own "today"; the browser then swaps in the
 	// current date, so a cached or prerendered page never shows a stale day.
@@ -105,7 +120,9 @@
 		const parts = [`${day}. ${month?.name.toLowerCase()}`];
 		if (date === nextDay) parts.push('nākamā skolas diena');
 		if (school) parts.push(text.schoolDay);
-		for (const e of onDate) parts.push(`${text[e.status]}: ${e.title}`);
+		for (const e of onDate) {
+			parts.push(e.title?.trim() ? `${text[e.status]}: ${e.title.trim()}` : text[e.status]);
+		}
 		return parts.join(', ');
 	}
 
@@ -226,6 +243,7 @@
 						{#each monthEntries as entry, i (i)}
 							{@const badge = dayAndMonth(entry.date)}
 							{@const focused = focusDate ? entryCovers(entry, focusDate) : false}
+							{@const tag = tagOf(entry)}
 							<li>
 								<button
 									type="button"
@@ -238,11 +256,13 @@
 										<span class="badge-month">{badge?.month}</span>
 									</span>
 									<span class="entry-text">
-										<span class="entry-title">{entry.title}</span>
-										<span class="entry-tag">
-											<span class="dot dot--{entry.status}" aria-hidden="true"></span>
-											{text[entry.status]}{#if entry.endDate}&nbsp;· {formatEntryDate(entry)}{/if}
-										</span>
+										<span class="entry-title">{titleOf(entry)}</span>
+										{#if tag}
+											<span class="entry-tag">
+												<span class="dot dot--{entry.status}" aria-hidden="true"></span>
+												{tag}
+											</span>
+										{/if}
 									</span>
 								</button>
 							</li>
@@ -343,6 +363,9 @@
 	}
 	.dot--storyCorner {
 		background: var(--color-story);
+	}
+	.dot--note {
+		background: var(--color-note);
 	}
 
 	/* Panel */
@@ -603,6 +626,9 @@
 	}
 	.entry--storyCorner .badge {
 		background: var(--color-story-soft);
+	}
+	.entry--note .badge {
+		background: var(--color-note-soft);
 	}
 	.entry--focused .badge {
 		background: var(--color-accent);

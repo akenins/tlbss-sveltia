@@ -86,10 +86,14 @@ export function monthsOf(year: SchoolYear): CalendarMonth[] {
 	return months;
 }
 
-/** Normalises entries: drops invalid ones, fixes reversed ranges, sorts by date. */
+/**
+ * Normalises entries: drops ones without a valid date, fixes reversed ranges,
+ * sorts by date. Entries without a title are kept (a plain Pizza day, or a
+ * "No school" day that still has to stop that Saturday being a school day).
+ */
 export function cleanEntries(entries: CalendarEntry[]): CalendarEntry[] {
 	return entries
-		.filter((e) => isValidDate(e.date) && e.title)
+		.filter((e) => isValidDate(e.date))
 		.map((e) => {
 			const end = isValidDate(e.endDate) && e.endDate > e.date ? e.endDate : undefined;
 			return { ...e, endDate: end };
@@ -177,13 +181,14 @@ export function formatEntryDate(entry: CalendarEntry): string {
 }
 
 /**
- * The first "event" entry across all school years that hasn't ended by
- * `today`, or null when there is none.
+ * The first titled "event" entry across all school years that hasn't ended by
+ * `today`, or null when there is none. (The hero shows the title, so untitled
+ * events are skipped.)
  */
 export function nextCalendarEvent(years: SchoolYear[], today: string): CalendarEntry | null {
 	const upcoming = years
 		.flatMap((year) => cleanEntries(year.entries))
-		.filter((e) => e.status === 'event' && entryEnd(e) >= today)
+		.filter((e) => e.status === 'event' && e.title?.trim() && entryEnd(e) >= today)
 		.sort((a, b) => a.date.localeCompare(b.date));
 	return upcoming[0] ?? null;
 }
