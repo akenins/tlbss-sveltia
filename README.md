@@ -39,10 +39,10 @@ npm run dev
 
 The site is hosted on Vercel (`adapter-auto` in `vite.config.ts` detects it). Vercel deploys `master` to production when it changes. Content is bundled at build time, so every CMS commit needs a new deployment.
 
-The Vercel project is on the Hobby plan, which only deploys a commit from this private repo if its author is the account owner (matched by email). Any other commit shows as **Blocked**, and deploy hooks are blocked the same way. So:
+**The repository is public on purpose.** The Vercel project is on the Hobby plan, where a commit to a *private* repo only deploys if its author is the account owner, matched by email. CMS commits are authored with a no-reply address from CMS Additions (e.g. `akenins@users.noreply.sveltia-cms-additions…`), so Vercel blocked them ("GitHub user not found"). Deploy hooks were blocked the same way. Public repos don't have that check, so every editor's CMS save deploys.
 
-- **CMS editors need the owner's email.** CMS Additions uses each user's **Email** (Administration → Users → Edit User) as the commit author's email, or a made-up no-reply address if it's empty. Keep **Administration → Commit Author** on "The person who made the change": with the GitHub App as author, commits are blocked too.
-- **Other editors' saves won't deploy** on Hobby, even with their own emails. That needs Vercel Pro (with them as team members) or a public repo.
+- **Keep it public.** Making it private again blocks every CMS save. The alternative is Vercel Pro, with editors added as team members.
+- **Never commit secrets.** Everything in the repo and its history is visible to anyone.
 - A blocked commit goes live with the next deployment of `master`, or with **Redeploy** in Vercel.
 
 ## Branches
