@@ -438,6 +438,7 @@ collections:
                   - { name: event, label: Event, widget: string, default: Sarīkojums }
                   - { name: noSchool, label: No school, widget: string, default: Mācības nenotiek }
                   - { name: pizza, label: Pizza day, widget: string, default: Picas diena }
+                  - { name: storyCorner, label: Story Corner, widget: string, default: Stāstu Stūris }
               - name: emptyText
                 label: Text when a month has no entries
                 widget: string
@@ -513,6 +514,7 @@ collections:
               - { label: Event (Sarīkojums), value: event }
               - { label: No school (Mācības nenotiek), value: noSchool }
               - { label: Pizza day, value: pizza }
+              - { label: Story Corner (Stāstu Stūris), value: storyCorner }
           - name: title
             label: Title
             widget: string
