@@ -2,25 +2,5 @@
   "title": "2026./2027. mācību gads",
   "firstDay": "2026-09-12",
   "lastDay": "2027-06-05",
-  "entries": [
-    { "date": "2026-09-12", "status": "event", "title": "Pirmā skolas diena" },
-    { "date": "2026-10-03", "status": "pizza", "title": "Picu pusdienas" },
-    { "date": "2026-10-10", "status": "noSchool", "title": "Pateicības diena" },
-    { "date": "2026-10-31", "status": "event", "title": "Ķekatas — Mārtiņi un Helovīns" },
-    { "date": "2026-11-07", "status": "event", "title": "Varoņu piemiņas diena Saulainē" },
-    { "date": "2026-11-14", "status": "event", "title": "Svinēsim 18. novembra svētkus" },
-    { "date": "2026-11-21", "status": "pizza", "title": "Picu pusdienas" },
-    { "date": "2026-12-05", "status": "pizza", "title": "Picu pusdienas" },
-    { "date": "2026-12-12", "status": "event", "title": "Ziemassvētku eglīte" },
-    { "date": "2026-12-19", "endDate": "2027-01-02", "status": "noSchool", "title": "Ziemas brīvlaiks" },
-    { "date": "2027-01-30", "status": "event", "title": "Draudzīgais aicinājums" },
-    { "date": "2027-02-06", "status": "pizza", "title": "Picu pusdienas" },
-    { "date": "2027-02-13", "status": "noSchool", "title": "Ģimenes dienas" },
-    { "date": "2027-03-13", "endDate": "2027-03-20", "status": "noSchool", "title": "Pavasara brīvlaiks" },
-    { "date": "2027-03-27", "status": "event", "title": "Lieldienas" },
-    { "date": "2027-04-17", "status": "pizza", "title": "Picu pusdienas" },
-    { "date": "2027-05-22", "status": "noSchool", "title": "Brīvdiena" },
-    { "date": "2027-05-29", "status": "event", "title": "Ģimenes diena un BBQ" },
-    { "date": "2027-06-05", "status": "event", "title": "Izlaidums" }
-  ]
+  "entries": []
 }
