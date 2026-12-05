@@ -78,8 +78,20 @@
     {
       "date": "2027-01-30",
       "endDate": "",
+      "status": "storyCorner",
+      "title": ""
+    },
+    {
+      "date": "2027-01-30",
+      "endDate": "",
       "status": "event",
       "title": "Draudzīgais aicinājums (12:00-1:30)"
+    },
+    {
+      "date": "2027-02-20",
+      "endDate": "",
+      "status": "storyCorner",
+      "title": ""
     },
     {
       "date": "2027-02-06",
@@ -100,6 +112,12 @@
       "title": ""
     },
     {
+      "date": "2027-03-06",
+      "endDate": "",
+      "status": "storyCorner",
+      "title": ""
+    },
+    {
       "date": "2027-03-13",
       "endDate": "2027-03-20",
       "status": "noSchool",
@@ -114,7 +132,25 @@
     {
       "date": "2027-04-03",
       "endDate": "",
+      "status": "storyCorner",
+      "title": ""
+    },
+    {
+      "date": "2027-04-03",
+      "endDate": "",
       "status": "pizza",
+      "title": ""
+    },
+    {
+      "date": "2027-04-17",
+      "endDate": "",
+      "status": "storyCorner",
+      "title": ""
+    },
+    {
+      "date": "2027-05-01",
+      "endDate": "",
+      "status": "storyCorner",
       "title": ""
     },
     {
@@ -127,6 +163,12 @@
       "date": "2027-05-08",
       "endDate": "",
       "status": "pizza",
+      "title": ""
+    },
+    {
+      "date": "2027-05-15",
+      "endDate": "",
+      "status": "storyCorner",
       "title": ""
     },
     {
@@ -146,48 +188,6 @@
       "endDate": "",
       "status": "event",
       "title": "Skolas 76. mācību gada noslēguma svinības"
-    },
-    {
-      "date": "2027-01-30",
-      "endDate": "",
-      "status": "storyCorner",
-      "title": ""
-    },
-    {
-      "date": "2027-02-20",
-      "endDate": "",
-      "status": "storyCorner",
-      "title": ""
-    },
-    {
-      "date": "2027-03-06",
-      "endDate": "",
-      "status": "storyCorner",
-      "title": ""
-    },
-    {
-      "date": "2027-04-03",
-      "endDate": "",
-      "status": "storyCorner",
-      "title": ""
-    },
-    {
-      "date": "2027-04-17",
-      "endDate": "",
-      "status": "storyCorner",
-      "title": ""
-    },
-    {
-      "date": "2027-05-01",
-      "endDate": "",
-      "status": "storyCorner",
-      "title": ""
-    },
-    {
-      "date": "2027-05-15",
-      "endDate": "",
-      "status": "storyCorner",
-      "title": ""
     }
   ]
 }
