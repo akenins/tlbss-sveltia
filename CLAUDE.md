@@ -53,6 +53,7 @@ Write CMS `label`/`hint` text for non-technical editors.
 
 The CMS commits straight to `master` on `akenins/tlbss-sveltia`, as editors who sign in through Sveltia CMS Additions (a Cloudflare Worker configured in a separate repo).
 
+- **CMS commits deploy through a deploy hook.** Vercel blocks them, because their author (a no-reply address from CMS Additions) isn't a Vercel user. `.github/workflows/deploy-cms-commits.yml` calls a Vercel deploy hook (the `VERCEL_DEPLOY_HOOK` repository secret) for them instead. If CMS edits stop reaching the live site, check that workflow's runs and the secret.
 - **Content belongs to the CMS.** Only edit `src/content/**` when a code change needs it (a new or renamed field, seed or sample data). Keep the edit minimal so it doesn't conflict with editors' work.
 - **`master` moves without you** because of CMS commits. Pull before branching or merging, and expect content commits like `Update Page "home"` in history.
 - Locally, edit content through `/admin` → **Work with Local Repository** in a Chromium browser. It writes to `src/content/` directly.
