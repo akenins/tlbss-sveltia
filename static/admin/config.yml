@@ -444,6 +444,7 @@ collections:
                   - { name: noSchool, label: No school, widget: string, default: Mācības nenotiek }
                   - { name: pizza, label: Pizza day, widget: string, default: Picas diena }
                   - { name: storyCorner, label: Story Corner, widget: string, default: Stāstu Stūris }
+                  - { name: note, label: Note, widget: string, default: Piezīme }
               - name: emptyText
                 label: Text when a month has no entries
                 widget: string
@@ -520,9 +521,15 @@ collections:
               - { label: No school (Mācības nenotiek), value: noSchool }
               - { label: Pizza day, value: pizza }
               - { label: Story Corner (Stāstu Stūris), value: storyCorner }
+              - { label: Note (Piezīme), value: note }
           - name: title
             label: Title
             widget: string
+            # Sveltia CMS can't make a field required only for some types.
+            required: false
+            hint: >-
+              Needed for Events, No school and Notes, e.g. “Liecības tiek izdalītas”. Optional for
+              Pizza day and Story Corner: when empty, the type’s name is shown.
 
   # ---------------------------------------------------------------------------
   # Site-wide settings

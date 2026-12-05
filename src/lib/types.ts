@@ -119,7 +119,7 @@ export interface FaqBlock {
 	items: FaqItem[];
 }
 
-export type CalendarStatus = 'event' | 'noSchool' | 'pizza' | 'storyCorner';
+export type CalendarStatus = 'event' | 'noSchool' | 'pizza' | 'storyCorner' | 'note';
 
 export interface CalendarEntry {
 	/** YYYY-MM-DD */
@@ -127,7 +127,8 @@ export interface CalendarEntry {
 	/** YYYY-MM-DD, inclusive. Optional. */
 	endDate?: string;
 	status: CalendarStatus;
-	title: string;
+	/** Optional in the CMS (it can't require it per type). When empty, the type's name is shown. */
+	title?: string;
 }
 
 /** A school year from src/content/calendars. */
