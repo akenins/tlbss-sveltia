@@ -53,11 +53,11 @@ Write CMS `label`/`hint` text for non-technical editors.
 
 The CMS commits straight to `master` on `akenins/tlbss-sveltia`, as editors who sign in through Sveltia CMS Additions (a Cloudflare Worker configured in a separate repo).
 
-- **Vercel (Hobby plan) only deploys commits authored by the account owner.** Everything else shows as **Blocked**, including deployments from deploy hooks, so a hook or Action can't get around it. CMS commits deploy because the owner's CMS user has the owner's email set (CMS Additions uses it as the commit author's email). If CMS edits stop going live, check that email and that **Commit Author** is "The person who made the change". See README → Deploying.
+- **The repo is public so that CMS commits deploy.** On Vercel's Hobby plan, commits to a private repo only deploy if authored by the account owner, and CMS commits carry a no-reply author email, so they were **Blocked** (deploy hooks too, so a hook or Action can't get around it). Don't suggest making the repo private. If CMS edits stop going live, check that it's still public. See README → Deploying.
 - **Content belongs to the CMS.** Only edit `src/content/**` when a code change needs it (a new or renamed field, seed or sample data). Keep the edit minimal so it doesn't conflict with editors' work.
 - **`master` moves without you** because of CMS commits. Pull before branching or merging, and expect content commits like `Update Page "home"` in history.
 - Locally, edit content through `/admin` → **Work with Local Repository** in a Chromium browser. It writes to `src/content/` directly.
-- Never commit the CMS Additions admin secret or any `.env` file.
+- **The repo and its history are public.** Never commit secrets: the CMS Additions admin secret, tokens, or any `.env` file.
 
 ## Git workflow
 
