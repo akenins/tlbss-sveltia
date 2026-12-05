@@ -39,12 +39,11 @@ npm run dev
 
 The site is hosted on Vercel (`adapter-auto` in `vite.config.ts` detects it). Vercel deploys `master` to production when it changes. Content is bundled at build time, so every CMS commit needs a new deployment.
 
-Vercel blocks deployments of CMS commits, because their author isn't a Vercel user. The **Deploy CMS edits** GitHub Action (`.github/workflows/deploy-cms-commits.yml`) deploys them through a Vercel deploy hook instead. To set it up:
+The Vercel project is on the Hobby plan, which only deploys a commit from this private repo if its author is the account owner (matched by email). Any other commit shows as **Blocked**, and deploy hooks are blocked the same way. So:
 
-1. In Vercel, open the project's **Settings → Git → Deploy Hooks** and create a hook for the `master` branch.
-2. In GitHub, open the repository's **Settings → Secrets and variables → Actions** and save the hook's URL as a secret named `VERCEL_DEPLOY_HOOK`.
-
-Treat the hook URL like a password: anyone who has it can trigger deployments.
+- **CMS editors need the owner's email.** CMS Additions uses each user's **Email** (Administration → Users → Edit User) as the commit author's email, or a made-up no-reply address if it's empty. Keep **Administration → Commit Author** on "The person who made the change": with the GitHub App as author, commits are blocked too.
+- **Other editors' saves won't deploy** on Hobby, even with their own emails. That needs Vercel Pro (with them as team members) or a public repo.
+- A blocked commit goes live with the next deployment of `master`, or with **Redeploy** in Vercel.
 
 ## Branches
 
